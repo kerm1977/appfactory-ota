@@ -1,0 +1,52 @@
+/* herencia de la paleta elegida en el estudio — gana la cascada */
+body{--c1:#334155;--c2:#94a3b8;--acc:#334155;--acc1:#334155;--acc2:#94a3b8;--g1:#334155;--g2:#94a3b8}
+a{color:#334155}
+.site-perfilbtn,#perfilbtn,.btn,.btn-sm{background:linear-gradient(135deg,#334155,#94a3b8);color:#fff;border:0}
+.hero-nombre,.home-nombre,.site-brand{background:linear-gradient(135deg,#334155,#94a3b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tcard2,.critem,.cradd,.card{box-shadow:0 2px 10px rgba(15,23,42,.10) !important}
+/* fondos por modo — claro es tinte del color elegido, dark es oscuro real */
+body[data-tema="claro"]{background:linear-gradient(160deg,#e6e8ea,#ebeef2) !important;color:#1e293b}
+body[data-tema="oscuro"]{background:#334155 !important;color:#f1f5f9}
+/* sistema de tema — acentos en el color elegido, superficies coherentes */
+body{--txo:#f1f5f9;--txc:#1e293b}
+.timg,.cimg,.thumb,[class*="thumb"],[class*="foto-ph"]{background:linear-gradient(160deg,#334155,#94a3b8) !important}
+.tbtn,.crbtn,button:not(.su-ojo):not(.au-ojo):not(#temabtn),.btn,.btn-sm,.site-perfilbtn,#perfilbtn{background:linear-gradient(135deg,#334155,#94a3b8) !important;color:#fff !important;border:0}
+.tbadge{background:#334155 !important;color:#fff !important}
+body[data-tema="oscuro"]{background:#334155 !important;color:#f1f5f9}
+body[data-tema="oscuro"] .tcard2,body[data-tema="oscuro"] .critem,body[data-tema="oscuro"] .cradd,body[data-tema="oscuro"] .trow2,body[data-tema="oscuro"] .card,body[data-tema="oscuro"] .au,body[data-tema="oscuro"] .pf-card,body[data-tema="oscuro"] .site-nav,body[data-tema="oscuro"] .site-footer,body[data-tema="oscuro"] header,body[data-tema="oscuro"] nav,body[data-tema="oscuro"] .thead,body[data-tema="oscuro"] .mback .mbox,body[data-tema="oscuro"] .modal,body[data-tema="oscuro"] .avx{background:#1e293b !important;color:#f1f5f9 !important;border-color:#334155 !important;backdrop-filter:none !important}
+body[data-tema="oscuro"] .tcard2 strong,body[data-tema="oscuro"] .critem strong,body[data-tema="oscuro"] h1,body[data-tema="oscuro"] h2,body[data-tema="oscuro"] h3,body[data-tema="oscuro"] p,body[data-tema="oscuro"] span,body[data-tema="oscuro"] div,body[data-tema="oscuro"] label,body[data-tema="oscuro"] .thead h2{color:#f1f5f9}
+body[data-tema="oscuro"] input,body[data-tema="oscuro"] textarea,body[data-tema="oscuro"] select{background:#334155 !important;color:#f1f5f9 !important;border-color:#475569 !important}
+body[data-tema="oscuro"] .tline{background:rgba(255,255,255,.16)}
+body[data-tema="oscuro"] .hero-nombre,body[data-tema="oscuro"] .home-nombre,body[data-tema="oscuro"] .site-brand{background:linear-gradient(135deg,#334155,#94a3b8) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+body[data-tema="claro"] .tcard2,body[data-tema="claro"] .critem,body[data-tema="claro"] .cradd,body[data-tema="claro"] .trow2,body[data-tema="claro"] .card,body[data-tema="claro"] .au,body[data-tema="claro"] .pf-card{background:linear-gradient(150deg,#334155,#94a3b8) !important;color:#ffffff !important;backdrop-filter:none !important}
+body[data-tema="claro"] .tcard2 strong,body[data-tema="claro"] .critem strong,body[data-tema="claro"] .thead h2,body[data-tema="claro"] .tcard2 span,body[data-tema="claro"] .critem span,body[data-tema="claro"] .tcard2 div,body[data-tema="claro"] .tcard2 p,body[data-tema="claro"] .critem p{color:#ffffff !important}
+body[data-tema="claro"] .thead h2{color:#1e293b !important}
+body[data-tema="claro"] h1,body[data-tema="claro"] h2,body[data-tema="claro"] h3{color:#1e293b}
+body[data-tema="claro"] .tline{background:rgba(255,255,255,.35)}
+body[data-tema="claro"] .tbadge{background:rgba(255,255,255,.25) !important;color:#fff !important}
+input,textarea,select,.inp{box-sizing:border-box !important;max-width:100% !important}
+body[data-tema="claro"] .nb-magic{background:#ffffff !important;backdrop-filter:none !important;border-top:1px solid rgba(15,23,42,.1) !important}
+body[data-tema="claro"] .nb-magic .nb-item{color:#64748b !important}
+body[data-tema="oscuro"] .nb-magic{background:#1e293b !important;border-top:1px solid #334155 !important}
+body[data-tema="oscuro"] .nb-magic .nb-item{color:#94a3b8 !important}
+body[data-tema="oscuro"] .nb-magic .nb-rueda{border-color:#1e293b !important}
+body[data-tema="oscuro"] .nb-magic .nb-rueda::before{box-shadow:6px -8px 0 2px #1e293b !important}
+body[data-tema="oscuro"] .nb-magic .nb-rueda::after{box-shadow:-6px -8px 0 2px #1e293b !important}
+body[data-tema="claro"] .nb-magic .nb-rueda{border-color:#ffffff !important}
+body[data-tema="claro"] .nb-magic .nb-rueda::before{box-shadow:6px -8px 0 2px #ffffff !important}
+body[data-tema="claro"] .nb-magic .nb-rueda::after{box-shadow:-6px -8px 0 2px #ffffff !important}
+.nb-magic{border-top:0 !important}
+body[data-tema="claro"] .nb-inferior,body[data-tema="claro"] .nb-superior,body[data-tema="claro"] .nb-pildora,body[data-tema="claro"] .nb-dock,body[data-tema="claro"] .nb-lateral,body[data-tema="claro"] .nb-minirail,body[data-tema="claro"] .nb-tabs,body[data-tema="claro"] .nb-hamburguesa .nb-menu,body[data-tema="claro"] .nb-hamburguesa .nb-tog,body[data-tema="claro"] .nb-contextual .nb-item,body[data-tema="claro"] .nb-flotante .nb-item{background:#ffffff !important;color:#334155 !important;border-color:rgba(15,23,42,.12) !important}
+body[data-tema="claro"] .nb-item{color:#334155 !important}
+body[data-tema="claro"] .nb-item.activo{color:#fff !important}
+body[data-tema="oscuro"] .nb-item{color:#e2e8f0 !important}
+.nb-magic .nb-item.activo{color:#fff !important}
+.nb-magic .nb-item.activo .nbi{color:#fff !important}
+.nb-magic .nb-rueda{background:linear-gradient(135deg,#334155,#94a3b8) !important;border:4px solid #334155 !important;box-shadow:0 -3px 14px rgba(0,0,0,.28) !important;width:62px !important;height:62px !important;top:-30px !important}
+.nb-magic .nb-rueda::before{box-shadow:6px -8px 0 2px #334155 !important}
+.nb-magic .nb-rueda::after{box-shadow:-6px -8px 0 2px #334155 !important}
+#temabtn{position:fixed;bottom:16px;right:16px;z-index:9999;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#334155,#334155);color:#fff;font-size:1.15rem;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* contraste sagrado — estilo oscuro, texto claro */
+body{color:#f1f5f9}.tcard2,.critem,.cradd,.trow2,.card{color:#f1f5f9}
+.tcard2 strong,.critem strong,.thead h2{color:#f1f5f9}
+.tline{background:rgba(255,255,255,.18)}

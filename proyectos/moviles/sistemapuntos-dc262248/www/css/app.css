@@ -1,0 +1,202 @@
+/* ===== Shell AppFactory — estilos base limpios =====
+   Solo layout de la cascara: paginas, cabecera, botones, tarjetas de perfil.
+   El estilo visual (glass/liso/neumorfismo…) lo aplica css/estilos.css
+   segun data-estilo y data-color del body. */
+:root{
+  --acc1:#6366f1;--acc2:#22d3ee;
+  --ink:#e2e8f0;--mut:#94a3b8;
+  --bg:#0b1120;--card:rgba(255,255,255,.06);--line:rgba(148,163,184,.22);
+  --shx:1;--shy:1;
+}
+[data-theme="light"]{
+  --ink:#0f172a;--mut:#64748b;
+  --bg:#f1f5f9;--card:rgba(15,23,42,.05);--line:rgba(100,116,139,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);
+  min-height:100vh;-webkit-tap-highlight-color:transparent;
+}
+.mut{color:var(--mut)}
+.brand{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:.01em}
+
+/* paginas SPA — plantilla.js las alterna con .on */
+.pg{display:none;min-height:100vh;padding:calc(10px + env(safe-area-inset-top)) 14px 90px}
+.pg.on{display:block}
+
+/* cabecera de la shell */
+.shell-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:6px 4px 14px;max-width:720px;margin:0 auto;
+}
+.shell-head .brand{flex:1;text-align:center}
+
+/* botones */
+.avbtn{
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);cursor:pointer;font-size:1rem;
+}
+.btn-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--acc1),var(--acc2));
+  color:#fff;font-size:.82rem;font-weight:600;
+}
+.btn-pill:active{transform:scale(.97)}
+
+/* acceso de perfil: redondo, superior derecho y color del botón principal */
+.btn-perfil{
+  position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:90;
+  width:46px;height:46px;border-radius:50%;border:0;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--page-bg,#c7dbc3);color:#111827;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 8px var(--neu-light,#dde9db);cursor:pointer;
+}
+.btn-perfil:active{transform:scale(.95)}
+.btn-perfil #perfillbl{display:none}
+.btn-perfil svg{width:24px;height:24px}
+.btn-perfil img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+
+/* acción principal sobre el cotizador */
+.home-actions{height:76px;display:flex;align-items:flex-start;justify-content:center;padding-top:33px}
+
+/* botones redondos Neumorphic de navegación y consola */
+.btn-round-neu{
+  width:46px!important;height:46px!important;border-radius:50%!important;border:0!important;padding:0!important;flex:none;
+  display:inline-flex!important;align-items:center;justify-content:center;
+  background:var(--page-bg,#c7dbc3)!important;color:#111827!important;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 8px var(--neu-light,#dde9db)!important;cursor:pointer;
+}
+.btn-round-neu:active{transform:scale(.95)}
+.btn-round-neu svg{width:22px;height:22px;color:#111827!important;stroke:currentColor!important}
+#pftitulo{color:#111827!important;font-weight:800}
+#pg-evento .brand{font-size:1.2rem!important;color:#111827;font-weight:800}
+.home-actions .tx-btn{font-size:1.08rem;padding:12px 30px;color:#111827!important;font-weight:800!important}
+
+/* barra inferior Magic: rueda del mismo color de la barra, estilo Neumorphic */
+.nb-magic{
+  background:var(--page-bg,#c7dbc3)!important;border-top:0!important;backdrop-filter:none!important;
+  box-shadow:calc(var(--shx) * 0px) calc(var(--shy) * -6px) 12px var(--neu-dark,#9cbe95)!important;
+}
+.nb-magic .nb-item{color:#64748b!important}
+.nb-magic .nb-item.activo{color:#111827!important}
+.nb-magic .nb-item.activo .nbi{color:#111827!important}
+.nb-magic .nb-rueda{
+  background:var(--page-bg,#c7dbc3)!important;border-color:var(--page-bg,#c7dbc3)!important;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 8px var(--neu-light,#dde9db)!important;
+}
+.nb-magic .nb-rueda::before,.nb-magic .nb-rueda::after{display:none!important}
+
+/* login/registro de perfil: mismo relieve Neumorphic del documento de cotización */
+#pg-perfil .au{
+  background:var(--page-bg,#c7dbc3)!important;border:0!important;color:#334155;
+  border-radius:20px!important;
+  box-shadow:calc(var(--shx) * 8px) calc(var(--shy) * 8px) 16px var(--neu-dark,#9cbe95),calc(var(--shx) * -8px) calc(var(--shy) * -8px) 16px var(--neu-light,#dde9db)!important;
+}
+#pg-perfil .au h3,#pg-perfil .au-tab,#pg-perfil .au-rec{color:#111827!important;font-weight:800}
+#pg-perfil .au input{
+  width:100%!important;box-sizing:border-box!important;margin-top:6px!important;padding:11px 13px!important;
+  background:var(--page-bg,#c7dbc3)!important;color:#111827!important;border:0!important;border-radius:12px!important;
+  font-size:.9rem!important;outline:none!important;
+  box-shadow:inset calc(var(--shx) * 4px) calc(var(--shy) * 4px) 8px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -4px) calc(var(--shy) * -4px) 8px var(--neu-light,#dde9db)!important;
+}
+#pg-perfil .au input:focus{box-shadow:inset calc(var(--shx) * 5px) calc(var(--shy) * 5px) 10px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -5px) calc(var(--shy) * -5px) 10px var(--neu-light,#dde9db)!important}
+#pg-perfil .au-tabs{gap:10px!important;margin-bottom:8px!important}
+#pg-perfil .au-tab{
+  background:var(--page-bg,#c7dbc3)!important;border:0!important;border-radius:12px!important;color:#111827!important;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 8px var(--neu-light,#dde9db)!important;
+  padding:10px 8px!important;font-weight:800!important;opacity:1!important;
+}
+#pg-perfil .au-tab.on{
+  background:var(--page-bg,#c7dbc3)!important;border-bottom-color:transparent!important;
+  box-shadow:inset calc(var(--shx) * 4px) calc(var(--shy) * 4px) 8px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -4px) calc(var(--shy) * -4px) 8px var(--neu-light,#dde9db)!important;
+}
+#pg-perfil .au button.au-btn{
+  background:var(--page-bg,#c7dbc3)!important;color:#111827!important;
+  border:0!important;border-radius:99px!important;padding:9px 22px!important;
+  font-size:.82rem!important;font-weight:800!important;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 8px var(--neu-light,#dde9db)!important;
+}
+#pg-perfil .au button.au-btn:active{
+  box-shadow:inset calc(var(--shx) * 4px) calc(var(--shy) * 4px) 8px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -4px) calc(var(--shy) * -4px) 8px var(--neu-light,#dde9db)!important;
+}
+#pg-perfil .au .au-links a{color:#111827!important;font-weight:900;opacity:1!important}
+
+/* tarjeta de perfil y ajustes: verde Neumorphic permanente */
+.pf-card{
+  max-width:380px;margin:20px auto;padding:22px;text-align:center;
+  border-radius:20px;border:0;background:var(--page-bg,#c7dbc3)!important;color:#334155;
+  box-shadow:calc(var(--shx) * 6px) calc(var(--shy) * 6px) 12px var(--neu-dark,#9cbe95),calc(var(--shx) * -6px) calc(var(--shy) * -6px) 12px var(--neu-light,#dde9db)!important;
+}
+#pg-perfil .pf-sec{color:#111827!important;opacity:1!important}
+#pfajustesbtn{
+  background:var(--page-bg,#c7dbc3)!important;border:0!important;color:#111827!important;font-weight:800!important;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 8px var(--neu-light,#dde9db)!important;
+}
+#pfajustesbtn:active{box-shadow:inset calc(var(--shx) * 4px) calc(var(--shy) * 4px) 8px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -4px) calc(var(--shy) * -4px) 8px var(--neu-light,#dde9db)!important}
+#pfajustesbtn svg,#pfajustesbtn i{color:#111827!important;stroke:currentColor!important}
+#pg-perfil .pf-card .mut{color:#475569!important}
+#pg-perfil .pf-card strong{color:#111827!important}
+.pf-ava{font-size:3rem;color:var(--acc1);line-height:1}
+.pf-correo{font-weight:600;font-size:.95rem;margin-top:8px;word-break:break-all}
+
+/* inputs genericos de la shell */
+input,textarea,select{font-family:inherit}
+a{color:var(--acc2)}
+
+.pf-sec{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:18px 2px 8px}
+
+/* inicio en blanco — presentacion de la app */
+.home-hero{max-width:420px;margin:9vh auto 30px;text-align:center;padding:0 10px}
+.home-hola{font-size:.95rem;color:var(--mut);letter-spacing:.04em}
+.home-nombre{font-size:2rem;font-weight:800;margin:6px 0 10px;background:linear-gradient(135deg,var(--acc1),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{font-size:.8rem;color:var(--mut);line-height:1.55}
+
+/* control de tonalidades Neumorphic */
+.tone-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;color:#111827;margin-bottom:12px}
+.tone-head span{font-size:.74rem;color:#475569;font-weight:700}
+.tone-control{display:block;font-size:.74rem;font-weight:800;color:#111827;margin:12px 0 8px;touch-action:none}
+.tone-range{
+  pointer-events:none;width:100%;appearance:none;-webkit-appearance:none;height:18px;border-radius:99px;outline:none;border:0;margin-top:8px;
+  background:var(--page-bg,#c7dbc3);
+  box-shadow:inset calc(var(--shx) * 3px) calc(var(--shy) * 3px) 7px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -3px) calc(var(--shy) * -3px) 7px var(--neu-light,#dde9db);
+}
+#tone-hue{
+  background:linear-gradient(90deg,hsl(0,28%,82%),hsl(60,28%,82%),hsl(128,28%,82%),hsl(190,28%,82%),hsl(250,28%,82%),hsl(320,28%,82%),hsl(360,28%,82%));
+}
+.tone-range::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--page-bg,#c7dbc3);box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 9px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 7px var(--neu-light,#dde9db);
+}
+.tone-range::-moz-range-thumb{
+  width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;background:var(--page-bg,#c7dbc3);
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 9px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 7px var(--neu-light,#dde9db);
+}
+.tone-demo{display:flex;align-items:center;gap:12px;margin-top:14px;color:#475569;font-size:.72rem;line-height:1.35}
+.tone-demo span{width:42px;height:42px;border-radius:14px;flex:none;background:var(--page-bg,#c7dbc3)}
+
+/* interruptor Recordar contraseña */
+#pg-perfil .au-switch{
+  position:relative;display:flex!important;align-items:center;gap:10px;min-height:30px;
+  color:#111827!important;font-weight:800;cursor:pointer;
+}
+#pg-perfil .au-switch input{position:absolute;opacity:0;pointer-events:none}
+#pg-perfil .au-track{
+  width:46px;height:26px;border-radius:99px;flex:none;position:relative;
+  background:var(--page-bg,#c7dbc3);box-shadow:inset calc(var(--shx) * 3px) calc(var(--shy) * 3px) 6px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -3px) calc(var(--shy) * -3px) 6px var(--neu-light,#dde9db);
+}
+#pg-perfil .au-thumb{
+  position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;
+  background:var(--page-bg,#c7dbc3);box-shadow:calc(var(--shx) * 3px) calc(var(--shy) * 3px) 6px var(--neu-dark,#9cbe95),calc(var(--shx) * -2px) calc(var(--shy) * -2px) 5px var(--neu-light,#dde9db);
+  transition:transform .18s ease;
+}
+#pg-perfil .au-switch input:checked+.au-track .au-thumb{transform:translateX(20px)}
+.tone-reset{
+  width:100%;margin-top:14px;padding:10px 12px;border:0;border-radius:12px;cursor:pointer;
+  background:var(--page-bg,#c7dbc3);color:#111827;font-size:.78rem;font-weight:800;
+  box-shadow:calc(var(--shx) * 4px) calc(var(--shy) * 4px) 9px var(--neu-dark,#9cbe95),calc(var(--shx) * -3px) calc(var(--shy) * -3px) 7px var(--neu-light,#dde9db);
+}
+.tone-reset:active{box-shadow:inset calc(var(--shx) * 3px) calc(var(--shy) * 3px) 7px var(--neu-dark,#9cbe95),inset calc(var(--shx) * -3px) calc(var(--shy) * -3px) 7px var(--neu-light,#dde9db)}

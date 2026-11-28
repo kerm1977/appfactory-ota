@@ -1,0 +1,94 @@
+.au{max-width:380px;margin:20px auto;padding:22px;border-radius:18px;border:1px solid rgba(120,120,120,.3);background:rgba(127,127,127,.07);display:flex;flex-direction:column;gap:10px}.au h3{margin:0 0 4px;text-align:center}.au input{width:100%;box-sizing:border-box;padding:10px 13px;border-radius:10px;border:1px solid rgba(120,120,120,.35);background:rgba(255,255,255,.06);color:inherit;font-size:.88rem}.au .au-ojo-wrap{position:relative}.au .au-ojo{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:1rem;opacity:.7}.au button.au-btn{background:linear-gradient(135deg,var(--acc1,#6366f1),var(--acc2,#22d3ee));color:#fff;border:0;border-radius:10px;padding:11px;font-size:.9rem;cursor:pointer;font-weight:600}.au .au-links{display:flex;justify-content:space-between;font-size:.72rem}.au .au-links a{color:var(--acc1,#818cf8);cursor:pointer;text-decoration:none}.au .au-msg{font-size:.75rem;text-align:center;min-height:16px}.au .au-rec{display:flex;align-items:center;gap:6px;font-size:.75rem}
+/* ===== 15 variantes de login/registro — AppFactory =====
+   Se aplican al contenedor .au del modulo auth con [data-v="N"].
+   Todas usan --acc1/--acc2 del color elegido — consecuentes con la app. */
+
+/* 1 · Glass — panel translucido con blur */
+.au[data-v="1"]{background:rgba(255,255,255,.10);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:20px;box-shadow:0 10px 34px rgba(0,0,0,.25)}
+.au[data-v="1"] input{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.3)}
+
+/* 2 · Liso — tarjeta blanca/oscura limpia, borde sutil */
+.au[data-v="2"]{background:rgba(127,127,127,.08);border:1px solid rgba(120,120,120,.28);border-radius:12px;box-shadow:none}
+.au[data-v="2"] input{border-radius:8px}
+
+/* 3 · Neumorfismo — relieve suave extruido */
+.au[data-v="3"]{background:linear-gradient(135deg,rgba(127,127,127,.10),rgba(127,127,127,.04));border:0;border-radius:22px;box-shadow:8px 8px 18px rgba(0,0,0,.28),-6px -6px 14px rgba(255,255,255,.07)}
+.au[data-v="3"] input{border:0;background:rgba(0,0,0,.12);box-shadow:inset 3px 3px 7px rgba(0,0,0,.22),inset -2px -2px 5px rgba(255,255,255,.05)}
+
+/* 4 · Material — elevacion estilo Android */
+.au[data-v="4"]{background:rgba(127,127,127,.09);border:0;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.28),0 8px 20px rgba(0,0,0,.18)}
+.au[data-v="4"] input{border-radius:4px;border:0;border-bottom:2px solid var(--acc1,#6366f1)}
+.au[data-v="4"] .au-btn{border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+
+/* 5 · Minimalista — casi sin caja, solo campos y lineas */
+.au[data-v="5"]{background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 6px}
+.au[data-v="5"] input{border:0;border-bottom:1.5px solid rgba(120,120,120,.5);border-radius:0;background:transparent}
+.au[data-v="5"] input:focus{border-bottom-color:var(--acc1,#6366f1);outline:none}
+
+/* 6 · Clay — plastilina redondeada calida */
+.au[data-v="6"]{background:rgba(127,127,127,.09);border:0;border-radius:28px;box-shadow:inset 2px 2px 6px rgba(255,255,255,.14),8px 8px 18px rgba(0,0,0,.22)}
+.au[data-v="6"] input{border:0;border-radius:99px;background:rgba(255,255,255,.10);box-shadow:inset 2px 2px 5px rgba(0,0,0,.15)}
+.au[data-v="6"] .au-btn{border-radius:99px}
+
+/* 7 · Degradado total — panel sobre cascada de color */
+.au[data-v="7"]{background:linear-gradient(150deg,var(--acc1,#6366f1),var(--acc2,#22d3ee));border:0;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.au[data-v="7"] h3{color:#fff}
+.au[data-v="7"] input{background:rgba(255,255,255,.85);color:#0f172a;border:0}
+.au[data-v="7"] .au-btn{background:rgba(15,23,42,.85)}
+.au[data-v="7"] .au-links a{color:#fff}
+.au[data-v="7"] .au-rec{color:#fff}
+
+/* 8 · Acento lateral — borde grueso de color a la izquierda */
+.au[data-v="8"]{background:rgba(127,127,127,.08);border:0;border-left:6px solid var(--acc1,#6366f1);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.au[data-v="8"] input{border-radius:6px}
+
+/* 9 · Sombra profunda — tarjeta flotante oscura */
+.au[data-v="9"]{background:rgba(10,15,30,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.au[data-v="9"] input{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+
+/* 10 · Subrayado — campos de linea fina tipo formulario clasico */
+.au[data-v="10"]{background:rgba(127,127,127,.07);border:1px dashed rgba(120,120,120,.4);border-radius:14px;box-shadow:none}
+.au[data-v="10"] input{border:0;border-bottom:2px solid var(--acc2,#22d3ee);border-radius:0;background:transparent}
+
+/* 11 · Pill total — todo redondo */
+.au[data-v="11"]{background:rgba(127,127,127,.08);border:1px solid rgba(120,120,120,.25);border-radius:34px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.au[data-v="11"] input{border-radius:99px;padding-left:18px}
+.au[data-v="11"] .au-btn{border-radius:99px;padding:13px}
+
+/* 12 · Compacto oscuro — denso, tipo terminal */
+.au[data-v="12"]{background:rgba(2,6,23,.9);border:1px solid rgba(34,211,238,.35);border-radius:8px;box-shadow:0 0 24px rgba(34,211,238,.12);padding:16px;gap:7px}
+.au[data-v="12"] input{background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.25);border-radius:4px;font-size:.82rem;padding:8px 11px}
+.au[data-v="12"] h3{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* 13 · Encabezado de color — banda superior degradada */
+.au[data-v="13"]{background:rgba(127,127,127,.07);border:1px solid rgba(120,120,120,.25);border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.2);padding-top:0;overflow:hidden}
+.au[data-v="13"] h3{background:linear-gradient(135deg,var(--acc1,#6366f1),var(--acc2,#22d3ee));color:#fff;margin:0 -22px 14px;padding:14px;border-radius:16px 16px 0 0}
+
+/* 14 · Transparente total — sin caja, flota sobre el fondo */
+.au[data-v="14"]{background:transparent;border:0;box-shadow:none}
+.au[data-v="14"] input{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:12px;backdrop-filter:blur(6px)}
+.au[data-v="14"] .au-btn{box-shadow:0 6px 18px rgba(0,0,0,.3)}
+
+/* 15 · Inclinada — tarjeta rotada con personalidad */
+.au[data-v="15"]{background:rgba(127,127,127,.09);border:1px solid rgba(120,120,120,.28);border-radius:18px;box-shadow:10px 12px 0 rgba(0,0,0,.18);transform:rotate(-.7deg)}
+.au[data-v="15"] input{border-radius:10px}
+.au[data-v="15"] .au-btn{transform:rotate(.7deg)}
+
+/* ===== Pestañas (t1-t5) — login y registro en tabs ===== */
+.au-tabs{display:flex;gap:6px;margin-bottom:4px}
+.au-tab{flex:1;padding:9px;border:0;border-radius:9px 9px 0 0;background:transparent;color:inherit;cursor:pointer;font-size:.8rem;opacity:.6;border-bottom:2.5px solid transparent}
+.au-tab.on{opacity:1;background:rgba(127,127,127,.12);border-bottom-color:var(--acc1,#6366f1);font-weight:700}
+.au-panel{display:flex;flex-direction:column;gap:10px}
+
+/* ===== Tarjeta giratoria (f1-f5) — un lado login, otro registro ===== */
+.au-modo-flip{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;perspective:1100px;max-width:400px}
+.au-flipin{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1);min-height:470px}
+.au-flipin.giro{transform:rotateY(180deg)}
+.au-cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:18px;background:rgba(127,127,127,.09);border:1px solid rgba(120,120,120,.3);overflow:auto}
+.au-dorso{transform:rotateY(180deg)}
+/* superficie de las caras segun la base de cada variante flip */
+.au[data-v="2"] .au-cara{background:rgba(127,127,127,.08);border-radius:12px}
+.au[data-v="4"] .au-cara{border:0;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.28),0 8px 20px rgba(0,0,0,.18)}
+.au[data-v="5"] .au-cara{background:transparent;border:0}
+.au[data-v="11"] .au-cara{border-radius:34px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.au[data-v="13"] .au-cara{border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.2);padding-top:0}

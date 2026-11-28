@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SistemaPuntos</title>
+<link rel="stylesheet" href="css/app.css?v=1795896094">
+<link rel="stylesheet" href="css/safearea.css?v=1795896094">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="css/tipo.css?v=1795896094">
+<script src="js/sql-wasm.js?v=1795896094"></script>
+<script src="js/sqlitelocal.js?v=1795896094"></script>
+<script src="js/jspdf.umd.min.js?v=1795896094"></script>
+<script src="js/pdf.min.js?v=1795896094"></script>
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/logins.css?v=1795896094">
+<link rel="stylesheet" href="css/flexbox.css?v=1795896094">
+<link rel="stylesheet" href="css/evento.css?v=1795896094">
+<script src="js/buscador.js?v=1795896094"></script><script src="js/moderacion.js?v=1795896094"></script><link rel="stylesheet" href="css/puntos.css?v=1795896094">
+</head>
+<body data-login="1" data-registro="1" data-supers="0" data-estilo="" data-color="grafito">
+<div class="pg on" id="pg-home">
+  <div id="ver-tag" class="mut" style="position:fixed;left:0;right:0;bottom:25px;text-align:center;font-size:.72rem;pointer-events:none"></div>
+  <span id="build-tag" class="mut" style="position:fixed;right:8px;bottom:8px;font-size:.62rem;cursor:pointer;z-index:50" title="Toca: OTA manual · Mantén: volver al paquete"></span>
+</div>
+
+<div class="pg" id="pg-evento"></div>
+<div class="pg" id="pg-consulta"></div>
+
+<!-- ===== Pagina: Perfil (login / registro / sesion / ajustes) ===== -->
+<div class="pg" id="pg-perfil">
+  <div class="shell-head">
+    <button class="btn-round-neu" id="perfilback" type="button" aria-label="Volver" title="Volver"><i class="bi bi-arrow-left"></i></button>
+    <h1 class="brand" id="pftitulo" style="font-size:1rem;user-select:none;cursor:default">Mi perfil</h1>
+    <button class="btn-round-neu" id="pfconsolebtn" type="button" title="Consola de la aplicación" aria-label="Consola de la aplicación"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></button>
+  </div>
+  <div style="padding:0 14px 90px">
+    <div id="perfilbox"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn-pill" id="pfajustesbtn" type="button"><i class="bi bi-gear"></i><span>Ajustes</span></button>
+    </div>
+    <div id="pfajustes" style="display:none">
+      <div class="pf-sec">Actualización OTA</div>
+      <div id="pfota" class="pf-card" tabindex="-1" style="margin-bottom:14px;text-align:left"></div>
+      <div class="pf-sec">Buzón de notificaciones</div>
+      <div id="pfnotifs" class="pf-card" style="text-align:left"></div>
+      <div class="pf-sec">Control de tonalidades</div>
+      <div id="pftonalidad" class="pf-card" style="text-align:left">
+        <div class="tone-head"><strong>Neumorfismo</strong><span id="tone-nombre">Verde suave</span></div>
+        <label class="tone-control">Tonalidad de fondo
+          <input id="tone-hue" class="tone-range" type="range" min="0" max="360" value="128" aria-label="Tonalidad de fondo">
+        </label>
+        <label class="tone-control">Intensidad de sombras
+          <input id="tone-shadow" class="tone-range" type="range" min="60" max="140" value="100" aria-label="Intensidad de sombras">
+        </label>
+        <label class="tone-control">Oscuridad suave
+          <input id="tone-dark" class="tone-range" type="range" min="0" max="24" value="0" aria-label="Oscuridad suave">
+        </label>
+        <label class="tone-control">Dirección del sombreado
+          <input id="tone-dir" class="tone-range" type="range" min="0" max="360" value="45" aria-label="Dirección del sombreado">
+        </label>
+        <label class="tone-control">Dureza del color
+          <input id="tone-hard" class="tone-range" type="range" min="0" max="100" value="50" aria-label="Dureza del color">
+        </label>
+        <div class="tone-demo"><span></span><small>Fondo, modales, estructura y sombras se actualizan juntos.</small></div>
+        <button class="tone-reset" id="tone-reset" type="button">Restaurar valores predeterminados</button>
+      </div>
+      <div class="pf-sec">Acceso con cuenta</div>
+      <div id="pfacceso" class="pf-card" style="text-align:left;margin-bottom:14px">
+        <label class="ev-switch"><input type="checkbox" id="auth-enabled" checked><span class="ev-track"><span class="ev-thumb"></span></span><span>Mostrar iniciar sesión y crear cuenta</span></label>
+      </div>
+      <div class="pf-sec">Paginación de eventos</div>
+      <div id="pfpaginacion" class="pf-card" style="text-align:left">
+        <label class="ev-switch"><input type="checkbox" id="pg-enabled" checked><span class="ev-track"><span class="ev-thumb"></span></span><span>Mostrar paginación</span></label>
+        <div class="ev-lbl" style="margin-top:12px">Aparece después de</div>
+        <div class="ev-choice">
+          <label><input type="radio" name="pg-limit" value="5" checked><span>5 tarjetas</span></label>
+          <label><input type="radio" name="pg-limit" value="10"><span>10 tarjetas</span></label>
+          <label><input type="radio" name="pg-limit" value="15"><span>15 tarjetas</span></label>
+          <label><input type="radio" name="pg-limit" value="custom"><span>Personalizar</span></label>
+        </div>
+        <label class="ev-lbl" id="pg-custom-wrap" hidden>Cantidad personalizada
+          <input id="pg-custom" class="ev-in" type="text" inputmode="numeric" autocomplete="off" placeholder="20">
+        </label>
+      </div>
+      <div class="pf-sec">Efectos de sonido</div>
+      <div id="pfsonido" class="pf-card" style="text-align:left">
+        <label class="tone-control">Volumen de efectos
+          <input id="sound-volume" class="tone-range" type="range" min="0" max="100" value="100" aria-label="Volumen de efectos">
+        </label>
+      </div>
+      <div class="pf-sec">Base de datos</div>
+      <div id="pfdb" class="pf-card" style="text-align:left">
+        <div id="db-estado" class="db-estado">Sin probar todavía</div>
+        <div id="db-registros" class="db-registros">Registros actuales: consultando…</div>
+        <div id="db-desglose" class="db-desglose">Desglose: consultando…</div>
+        <div class="db-acciones">
+          <button class="tx-btn" id="db-probar" type="button">Probar conexión</button>
+          <button class="tx-btn" id="db-exportar" type="button">Exportar JSON</button>
+          <button class="ev-cancel" id="db-importar" type="button">Importar JSON</button>
+        </div>
+        <div id="db-detalle" class="db-detalle">La prueba escribe, guarda y lee un token exacto dentro de SQLite.</div>
+      </div>
+      <div class="pf-sec">Uso internacional</div>
+      <div id="pfint" class="pf-card" style="text-align:left">
+        <label class="ev-switch"><input type="checkbox" id="int-enabled" checked><span class="ev-track"><span class="ev-thumb"></span></span><span>Permitir moneda internacional</span></label>
+        <div id="int-moneda-wrap" style="margin-top:12px">
+          <div class="ev-lbl">Tipo de moneda</div>
+          <button class="tx-btn mon-boton" id="int-moneda-btn" type="button">🇨🇷 CRC · Costa Rica</button>
+          <div class="mon-nota">Los precios y cotizaciones usarán esta moneda.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/buildstamp.js?v=1795896094"></script>
+<script src="js/ota_stamp.js?v=1795896094"></script>
+<script src="js/plantilla.js?v=1795896094"></script>
+<script src="js/app.js?v=1795896094"></script>
+<script src="js/ota.js?v=1795896094"></script>
+<script src="js/permisos.js?v=1795896094"></script>
+<script src="pwa.js"></script>
+<script>
+(function(){
+function cls(b){return String((b.id||'')+' '+(b.className||'')+' '+(b.innerHTML||'')).toLowerCase()}
+function fijo(b){for(var p=b;p&&p!==document.body;p=p.parentElement){try{if(getComputedStyle(p).position==='fixed')return true}catch(e){}}return false}
+function limpiarTemas(){
+  document.querySelectorAll('#themein,#temabtn,#theme-toggle,.theme-toggle,.btn-tema,.tema-flotante,[data-theme-toggle]').forEach(function(b){b.remove()});
+  document.querySelectorAll('button,[role="button"]').forEach(function(b){
+    var t=cls(b);
+    if(!/(themein|theme-toggle|btn-tema|tema-flotante|bi-moon|bi-sun|fa-moon|fa-sun)/.test(t))return;
+    var r=b.getBoundingClientRect();
+    if(fijo(b)||(r.bottom>innerHeight-130&&r.left<150))b.remove();
+  });
+}
+document.addEventListener('DOMContentLoaded',limpiarTemas);
+setTimeout(limpiarTemas,500);setTimeout(limpiarTemas,1500);setTimeout(limpiarTemas,3500);
+})();
+</script>
+<script src="js/exportadores.js?v=1795896094"></script>
+<script src="js/base_datos.js?v=1795896094"></script>
+<script src="js/monedas.js?v=1795896094"></script>
+<script src="vendor/libs/chart.umd.min.js"></script>
+<script src="vendor/libs/epub.min.js"></script>
+<script src="vendor/libs/heic2any.js"></script>
+<script src="vendor/libs/jszip.min.js"></script>
+<script src="js/bcrypt.min.js?v=1795896094"></script>
+<script src="js/devconsole.js?v=1795896094"></script>
+<script src="js/navmagic.js?v=1795896094"></script>
+<script src="js/auth.js?v=1795896094"></script>
+<script src="js/perfilpage.js?v=1795896094"></script>
+<script src="js/logotool.js?v=1795896094"></script>
+<script src="js/timectl.js?v=1795896094"></script>
+<script src="js/tonalidad.js?v=1795896094"></script>
+<script src="js/uisound.js?v=1795896094"></script>
+<script src="js/paginacion.js?v=1795896094"></script>
+<script src="js/notifs.js?v=1795896094"></script>
+<script src="js/heroicons.js?v=1795896094"></script>
+<script src="js/appnav.js?v=1795896094"></script>
+<script src="js/avatar.js?v=1795896094"></script>
+<script src="js/permisos.js?v=1795896094"></script>
+<script src="js/usuarios.js?v=1795896094"></script>
+<script>
+(function(){
+function cls(b){return String((b.id||'')+' '+(b.className||'')+' '+(b.innerHTML||'')).toLowerCase()}
+function fijo(b){for(var p=b;p&&p!==document.body;p=p.parentElement){try{if(getComputedStyle(p).position==='fixed')return true}catch(e){}}return false}
+function limpiarTemas(){
+  document.querySelectorAll('#themein,#theme-toggle,.theme-toggle,.btn-tema,.tema-flotante,[data-theme-toggle]').forEach(function(b){b.remove()});
+  document.querySelectorAll('button,[role="button"]').forEach(function(b){
+    var t=cls(b);
+    if(!/(themein|theme-toggle|btn-tema|tema-flotante|bi-moon|bi-sun|fa-moon|fa-sun)/.test(t))return;
+    var r=b.getBoundingClientRect();
+    if(fijo(b)||(r.bottom>innerHeight-130&&r.left<150))b.remove();
+  });
+}
+document.addEventListener('DOMContentLoaded',limpiarTemas);
+setTimeout(limpiarTemas,500);setTimeout(limpiarTemas,1500);setTimeout(limpiarTemas,3500);
+})();
+</script>
+<script src="vendor/libs/lucide.min.js"></script>
+<script src="vendor/libs/html5-qrcode.min.js"></script>
+<script src="js/puntos.js?v=1795896094"></script>
+<script src="js/escaner.js?v=1795896094"></script>
+<script src="js/puntosui.js?v=1795896094"></script>
+<script src="vendor/libs/qrcode.min.js"></script>
+<script src="js/carnet.js?v=1795896094"></script>
+<script src="js/admin.js?v=1795896094"></script>
+<script src="js/eventos.js?v=1795896094"></script>
+<script src="js/perfil.js?v=1795896094"></script>
+</body>
+</html>

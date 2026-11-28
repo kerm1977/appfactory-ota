@@ -1,0 +1,58 @@
+/* Sistema de estilos visuales — generado por AppFactory. Offline, CSS puro.
+   8 estilos x 15 colores. Se activa con data-estilo y data-color en <body>.
+   Los colores definen el degradado/acento; el estilo define las superficies. */
+
+/* ---- 15 paletas de color ---- */
+body[data-color="indigo"]{--c1:#6366f1;--c2:#22d3ee;--acc:#6366f1;--g1:#4f46e5;--g2:#0ea5e9}
+body[data-color="oceano"]{--c1:#0e7490;--c2:#06b6d4;--acc:#0e7490;--g1:#155e75;--g2:#0891b2}
+body[data-color="bosque"]{--c1:#15803d;--c2:#4ade80;--acc:#15803d;--g1:#166534;--g2:#22c55e}
+body[data-color="cafe"]{--c1:#92400e;--c2:#d97706;--acc:#92400e;--g1:#78350f;--g2:#b45309}
+body[data-color="noche"]{--c1:#7c3aed;--c2:#a78bfa;--acc:#7c3aed;--g1:#5b21b6;--g2:#8b5cf6}
+body[data-color="coral"]{--c1:#e11d48;--c2:#fb7185;--acc:#e11d48;--g1:#be123c;--g2:#f43f5e}
+body[data-color="rosado"]{--c1:#db2777;--c2:#f9a8d4;--acc:#db2777;--g1:#be185d;--g2:#ec4899}
+body[data-color="ambar"]{--c1:#b45309;--c2:#fbbf24;--acc:#d97706;--g1:#92400e;--g2:#f59e0b}
+body[data-color="lima"]{--c1:#4d7c0f;--c2:#a3e635;--acc:#65a30d;--g1:#3f6212;--g2:#84cc16}
+body[data-color="turquesa"]{--c1:#0f766e;--c2:#2dd4bf;--acc:#0d9488;--g1:#115e59;--g2:#14b8a6}
+body[data-color="violeta"]{--c1:#6d28d9;--c2:#c084fc;--acc:#7c3aed;--g1:#5b21b6;--g2:#a855f7}
+body[data-color="rojo"]{--c1:#b91c1c;--c2:#f87171;--acc:#dc2626;--g1:#991b1b;--g2:#ef4444}
+body[data-color="grafito"]{--c1:#334155;--c2:#94a3b8;--acc:#475569;--g1:#1e293b;--g2:#64748b}
+body[data-color="dorado"]{--c1:#a16207;--c2:#fde047;--acc:#ca8a04;--g1:#854d0e;--g2:#eab308}
+body[data-color="menta"]{--c1:#059669;--c2:#6ee7b7;--acc:#10b981;--g1:#047857;--g2:#34d399}
+body{--acc1:var(--c1);--acc2:var(--c2)}
+
+/* ---- 1 GLASSMORPHIC ---- */
+body[data-estilo="glass"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#f1f5f9}
+body[data-estilo="glass"] .tcard2,body[data-estilo="glass"] .critem,body[data-estilo="glass"] .cradd{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25)}
+body[data-estilo="glass"] .tbtn,body[data-estilo="glass"] .crbtn{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);color:#fff}
+body[data-estilo="glass"] .tbadge{background:rgba(255,255,255,.2);color:#fff}
+
+/* ---- 2 LISO / CONVENCIONAL ---- */
+body[data-estilo="liso"]{background:#f1f5f9;color:#0f172a}
+body[data-estilo="liso"] .tcard2,body[data-estilo="liso"] .critem{background:#fff;border:1px solid #e2e8f0;box-shadow:none}
+body[data-estilo="liso"] .tbtn,body[data-estilo="liso"] .crbtn{background:var(--acc);color:#fff}
+body[data-estilo="liso"] .tbadge{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+body[data-estilo="liso"] .tprice{color:var(--acc)}
+
+/* ---- 3 NEUMORFISMO ---- */
+body[data-estilo="neumorfismo"]{background:#e0e5ec;color:#334155}
+body[data-estilo="neumorfismo"] .tcard2,body[data-estilo="neumorfismo"] .critem{background:#e0e5ec;border:0;box-shadow:8px 8px 16px #b8bec7,-8px -8px 16px #fff}
+body[data-estilo="neumorfismo"] .tbtn,body[data-estilo="neumorfismo"] .crbtn{background:#e0e5ec;color:var(--acc);box-shadow:4px 4px 8px #b8bec7,-4px -4px 8px #fff;font-weight:700;border:0}
+body[data-estilo="neumorfismo"] .tbadge{background:#e0e5ec;color:var(--acc);box-shadow:inset 2px 2px 4px #b8bec7,inset -2px -2px 4px #fff}
+
+/* ---- 4 MATERIAL / FLAT ---- */
+body[data-estilo="material"]{background:#fafafa;color:#212121}
+body[data-estilo="material"] .tcard2,body[data-estilo="material"] .critem{background:#fff;border:0;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+body[data-estilo="material"] .tbtn,body[data-estilo="material"] .crbtn{background:var(--acc);color:#fff;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.25);text-transform:uppercase;letter-spacing:.05em}
+body[data-estilo="material"] .tbadge{background:color-mix(in srgb,var(--acc) 12%,#fff);color:var(--acc);border-radius:4px}
+
+/* ---- 6 MINIMALISTA ---- */
+body[data-estilo="minimalista"]{background:#fff;color:#111}
+body[data-estilo="minimalista"] .tcard2,body[data-estilo="minimalista"] .critem{background:transparent;border:0;border-bottom:1px solid #eee;border-radius:0;box-shadow:none}
+body[data-estilo="minimalista"] .tbtn,body[data-estilo="minimalista"] .crbtn{background:#111;color:#fff;border-radius:99px}
+body[data-estilo="minimalista"] .tbadge{background:transparent;color:#999;border:1px solid #ddd}
+
+/* ---- 8 CLAYMORPHISM ---- */
+body[data-estilo="clay"]{background:#fef3e2;color:#5b4a3a}
+body[data-estilo="clay"] .tcard2,body[data-estilo="clay"] .critem{background:#fff8ef;border:0;border-radius:24px;box-shadow:inset 2px 2px 6px rgba(255,255,255,.9),8px 8px 18px rgba(180,140,100,.25)}
+body[data-estilo="clay"] .tbtn,body[data-estilo="clay"] .crbtn{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0;border-radius:99px;box-shadow:0 4px 10px color-mix(in srgb,var(--acc) 40%,transparent)}
+body[data-estilo="clay"] .tbadge{background:color-mix(in srgb,var(--c2) 30%,#fff);color:#5b4a3a;border-radius:99px}

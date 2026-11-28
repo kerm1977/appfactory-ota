@@ -1,2 +1,3 @@
-// sello OTA generado por ota_watch.py
-window.AF_OTA = { ts: '2026-11-26 20:16:51', files: 75 };
+// sello OTA
+window.AF_OTA = { ts: '2026-11-28 11:54:22' };
+window.AF_GH = { repo: 'kerm1977/appfactory-ota', rama: 'main', carpeta: 'proyectos/moviles/pruebafinal' };

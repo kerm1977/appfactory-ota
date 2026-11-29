@@ -150,14 +150,26 @@ function abrirSesion(){
   }
   var contador=0;
   var procesando=false;
+  // matar cualquier instancia zombi antes de crear la nueva — si no,
+  // la camara queda retenida y el siguiente arranque da NotReadableError
+  if(camara){try{camara.stop().catch(function(){})}catch(e){}try{camara.clear()}catch(e){}}
   camara=new Html5Qrcode('scan-cam');
   // desbloqueo previo: pedir permiso de camara explicitamente antes de que
   // html5-qrcode lo intente — en WebViews estrictos (Android/Capacitor) y
   // navegadores, este paso es el que dispara el dialogo de permiso real
-  function arrancarCamara(){
-   // intentar trasera primero (telefono); si no hay, cualquier camara (webcam de PC)
-   var config={facingMode:'environment'};
-   arranqueReal(config);
+  function arrancarCamara(unlockStream){
+   // elegir camara por deviceId explicito — mas robusto que facingMode en
+   // webviews Android, y evita que una constraint mal resuelta retenga el dispositivo
+   function elegirYLanzar(){
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)){arranqueReal({facingMode:'environment'});return}
+    navigator.mediaDevices.enumerateDevices().then(function(ds){
+     var vids=ds.filter(function(d){return d.kind==='videoinput'});
+     if(!vids.length){arranqueReal({facingMode:'environment'});return}
+     var trasera=vids.filter(function(d){return /back|rear|trasera|environment/i.test(d.label||'')})[0];
+     arranqueReal({deviceId:{exact:(trasera||vids[0]).deviceId}});
+    }).catch(function(){arranqueReal({facingMode:'environment'})});
+   }
+   elegirYLanzar();
    function arranqueReal(cfg){
    camara.start(cfg,{fps:10,qrbox:{width:200,height:200}},function(texto){
    if(procesando)return;
@@ -185,7 +197,10 @@ function abrirSesion(){
      setTimeout(function(){procesando=false},1200);
     }).catch(function(){toastOk('Error al asignar');procesando=false});
    });
-  },function(){}).catch(function(err){
+  },function(){}).then(function(){
+   // lector vivo y confirmado — ahora si soltar el stream de desbloqueo
+   if(unlockStream){try{unlockStream.getTracks().forEach(function(t){t.stop()})}catch(e){}}
+  }).catch(function(err){
    var msg=String(err&&(err.message||err));
    // si no encontro la trasera (tipico en PC con webcam frontal), reintentar con cualquiera
    if(cfg.facingMode&&/not found|no device|encontrado|OverconstrainedError/i.test(msg)){
@@ -200,15 +215,12 @@ function abrirSesion(){
   // permiso de camara: solo se abre un stream de desbloqueo si el permiso
   // NO esta concedido todavia. Si ya lo esta, abrir un segundo stream y soltarlo
   // apaga el dispositivo entero en Android — ese era el flashazo mortal.
-  function arranqueDirecto(){arrancarCamara()}
+  function arranqueDirecto(){arrancarCamara(null)}
   function conDesbloqueo(){
-   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){arrancarCamara();return}
+   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){arrancarCamara(null);return}
    navigator.mediaDevices.getUserMedia({video:true}).then(function(stream){
-    arrancarCamara();
-    // el stream de desbloqueo NUNCA se suelta manualmente: al cerrar el modal
-    // se recolecta solo, y mientras tanto no interfiere con el lector
-    window.__afUnlockStream=stream;
-   }).catch(function(){arrancarCamara()});
+    arrancarCamara(stream);
+   }).catch(function(){arrancarCamara(null)});
   }
   if(navigator.permissions&&navigator.permissions.query){
    navigator.permissions.query({name:'camera'}).then(function(r){

@@ -254,10 +254,22 @@
     window.afOtaForzar = function (cb) {
         cb = cb || function () {};
         L('forzar actualizacion manual');
-        cb('Buscando en la PC y en la nube...');
+        cb('Buscando en la PC y en la nube…');
         try { pollCheck(); } catch (e) {}
         try { canalGitHub(); } catch (e) {}
-        setTimeout(function () { if (!pulling) cb('Sin version nueva — ya estas al dia'); }, 6000);
+        // chequeo inmediato extra por si los canales estaban a mitad de ciclo
+        setTimeout(function(){ try{pollCheck()}catch(e){}; try{canalGitHub()}catch(e){} },2500);
+        // resolucion garantizada: nunca queda pegado el mensaje
+        var intentos=0;
+        var reloj=setInterval(function(){
+            intentos++;
+            if(pulling){ cb('Descargando — mirá la barra de progreso abajo'); }
+            else if(intentos>=2){
+                clearInterval(reloj);
+                cb('Sin versión nueva — ya estás al día');
+            }
+        },3500);
+        setTimeout(function(){ clearInterval(reloj) },12000);
     };
     // ---------------- sello de build: tap = pull · hold = reset ----------------
     function wire() {

@@ -16,8 +16,8 @@
     (function(){
       try{
         if(!localStorage.getItem('af_ota_url')){
-          var auto='http://__AF_IP__:__AFPORT__/bundle.zip';
-          if(auto.indexOf('__AF_IP__')<0&&auto.indexOf('__AFPORT__')<0)localStorage.setItem('af_ota_url',auto);
+          var auto='http://192.168.100.129:18709/bundle.zip';
+          if(auto.indexOf('192.168.100.129')<0&&auto.indexOf('18709')<0)localStorage.setItem('af_ota_url',auto);
         }
       }catch(e){}
     })();
@@ -139,7 +139,13 @@
             L('ping recibido — modal de conexión');
             modalViva();
         });
-        L('listeners tribalOta/tribalPing armados');
+        FTP.addListener('tribalInbox', function (e) {
+            L('archivo recibido en bandeja: ' + (e && e.nombre || e && e.name || '?'));
+            var nombre=(e&&(e.nombre||e.name||e.file))||'archivo';
+            overlay('Archivo recibido de la PC',
+                'La matriz envió <b>'+esc(nombre)+'</b> a esta aplicación.<br>Quedó en la bandeja de entrada (tribu_inbox).');
+        });
+        L('listeners tribalOta/tribalPing/tribalInbox armados');
     } else L('TribalFtp.addListener NO disponible — push muerto');
 
     // ---------------- poller: el sello del PC cada 8 s ----------------
@@ -266,7 +272,7 @@
         t.addEventListener('click', function () {
             if (!UP()) { L('tap sello — sin plugin'); return; }
             var url = window.prompt('URL del bundle OTA',
-                lsGet(KEY) || 'http://__AF_IP__:8891/bundle.zip');
+                lsGet(KEY) || 'http://192.168.100.129:8891/bundle.zip');
             if (url == null) return;
             url = url.trim();
             lsSet(KEY, url);

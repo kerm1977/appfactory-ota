@@ -2,7 +2,7 @@
 // solo recoge las notificaciones de SU propio sync server (su puerto, su token).
 (function(){
 var PORT='19709';
-var HOST=(function(){var h=location.hostname;if(h&&h!=='localhost'&&h!=='127.0.0.1')return h;return '__AF_IP__'})();
+var HOST=(function(){var h=location.hostname;if(h&&h!=='localhost'&&h!=='127.0.0.1')return h;return '192.168.100.129'})();
 function afReq(url,opts){
   // Las rutas sync/notifs de esta APK son SQLite embebido: deben pasar por fetch
   // para que sqlitelocal.js las intercepte. CapacitorHttp las sacaría a red y

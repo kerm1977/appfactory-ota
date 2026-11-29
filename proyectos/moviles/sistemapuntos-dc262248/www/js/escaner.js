@@ -127,7 +127,9 @@ function abrir(modo,cbPersona){
 }
 // Sesion continua: elegir caminata, escanear personas una tras otra, lista en vivo.
 function abrirSesion(){
- window.afPuntos.listaEventos().then(function(evs){
+ // la camara no depende de los eventos: arranca siempre, la lista llega despues
+ var promEv=window.afPuntos.listaEventos().catch(function(){return []});
+ promEv.then(function(evs){
   var viejo=$('scan-modal');if(viejo)viejo.remove();
   var m=document.createElement('div');m.className='ev-modal scan-modal';m.id='scan-modal';
   var opciones=evs.map(function(e){return '<option value="'+e.id+'" data-puntos="'+e.puntos+'" data-nombre="'+esc(e.nombre)+'">'+esc(e.nombre)+' ('+e.puntos+' pts)</option>'}).join('');
@@ -147,7 +149,11 @@ function abrirSesion(){
   var contador=0;
   var procesando=false;
   camara=new Html5Qrcode('scan-cam');
-  camara.start({facingMode:'environment'},{fps:10,qrbox:{width:200,height:200}},function(texto){
+  // desbloqueo previo: pedir permiso de camara explicitamente antes de que
+  // html5-qrcode lo intente — en WebViews estrictos (Android/Capacitor) y
+  // navegadores, este paso es el que dispara el dialogo de permiso real
+  function arrancarCamara(){
+   camara.start({facingMode:'environment'},{fps:10,qrbox:{width:200,height:200}},function(texto){
    if(procesando)return;
    var p=parsear(texto);
    if(!p||p.kind!=='persona')return;
@@ -175,8 +181,23 @@ function abrirSesion(){
    });
   },function(){}).catch(function(err){
    var cam=$('scan-cam');
-   if(cam)cam.innerHTML='<div class="ev-sub" style="text-align:center;padding:24px;color:#b91c1c">No se pudo abrir la cámara: '+(err&&err.message?err.message:err)+'<br>Revisá que el navegador tenga permiso de cámara para esta página.</div>';
+   var msg=err&&(err.message||err);
+   if(cam)cam.innerHTML='<div class="ev-sub" style="text-align:center;padding:24px;color:#b91c1c">No se pudo abrir la cámara: '+msg+'<br><br><button type="button" class="tx-btn" onclick="window.afEscaner.abrirSesion()" style="min-width:140px">Reintentar</button></div>';
   });
+  }
+  // 1) intentar desbloqueo de permiso con getUserMedia directo
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+   navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
+    // permiso concedido — soltar este stream y arrancar el lector real
+    try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+    arrancarCamara();
+   }).catch(function(err){
+    // si falla el desbloqueo, intentar de todas formas — algunos webviews solo responden al lector
+    arrancarCamara();
+   });
+  }else{
+   arrancarCamara();
+  }
  }).catch(function(){toastOk('No se pudieron cargar las caminatas')});
 }
 window.afEscaner={abrir:abrir,abrirSesion:abrirSesion,parsear:parsear,detener:detener};

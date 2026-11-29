@@ -203,15 +203,48 @@
     setInterval(canalGitHub, 5000);        // GitHub cada 60 s (respaldo del canal LAN de 8 s)
     setTimeout(canalGitHub, 2500);          // y una pasada temprana al arrancar
 
-    // ---- forzar actualizacion manual con barra de progreso ----
+    // ---- barra de progreso flotante: visible en TODA descarga OTA ----
+    function barraProg(){
+        var w=document.getElementById('afota-progwrap');
+        if(w)return w;
+        w=document.createElement('div');
+        w.id='afota-progwrap';
+        w.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:2147483647;width:min(320px,86vw);display:none';
+        w.innerHTML='<div style="background:var(--page-bg,#c7dbc3);border-radius:16px;padding:12px 14px;box-shadow:calc(var(--shx,3) * 4px) calc(var(--shy,3) * 4px) 10px var(--neu-dark,#9cbe95),calc(var(--shx,3) * -3px) calc(var(--shy,3) * -3px) 8px var(--neu-light,#dde9db)">'
+          +'<div id="afota-progtxt" style="font-size:.78rem;font-weight:800;color:#2f3d28;text-align:center;margin-bottom:8px">Descargando actualización…</div>'
+          +'<div style="height:10px;border-radius:6px;background:var(--neu-dark,#9cbe95);overflow:hidden;box-shadow:inset 2px 2px 4px rgba(0,0,0,.15)">'
+          +'<div id="pfota-prog" style="height:100%;width:0%;background:linear-gradient(90deg,#4ade80,#16a34a);transition:width .25s;border-radius:6px"></div>'
+          +'</div></div>';
+        document.body.appendChild(w);
+        return w;
+    }
+    function mostrarProg(visible){
+        var w=barraProg();
+        w.style.display=visible?'block':'none';
+    }
+    function progPct(pct){
+        var p=document.getElementById('pfota-prog');
+        if(p)p.style.width=Math.round(pct)+'%';
+        var t=document.getElementById('afota-progtxt');
+        if(t)t.textContent='Descargando actualización… '+Math.round(pct)+'%';
+    }
     if (UP() && UP().addListener) {
         try {
             UP().addListener('download', function (e) {
-                var p = document.getElementById('pfota-prog');
-                if (p && e && typeof e.percent === 'number') p.style.width = Math.round(e.percent) + '%';
+                if (e && typeof e.percent === 'number') {
+                    mostrarProg(true);
+                    progPct(e.percent);
+                    if(e.percent>=100)setTimeout(function(){mostrarProg(false)},1800);
+                }
             });
         } catch (x) {}
     }
+    // mostrar la barra cuando arranca cualquier pull y esconderla al terminar/fallar
+    var _pullOriginal=pull;
+    pull=function(url,version,checksum,silent){
+        mostrarProg(true);progPct(0);
+        return _pullOriginal(url,version,checksum,silent);
+    };
     window.afOtaForzar = function (cb) {
         cb = cb || function () {};
         L('forzar actualizacion manual');

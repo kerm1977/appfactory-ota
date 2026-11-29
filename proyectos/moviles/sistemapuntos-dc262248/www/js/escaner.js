@@ -198,8 +198,7 @@ function abrirSesion(){
     }).catch(function(){toastOk('Error al asignar');procesando=false});
    });
   },function(){}).then(function(){
-   // lector vivo y confirmado — ahora si soltar el stream de desbloqueo
-   if(unlockStream){try{unlockStream.getTracks().forEach(function(t){t.stop()})}catch(e){}}
+   if(window.afDiag)window.afDiag.log('escaner','lector de camara VIVO y escaneando');
   }).catch(function(err){
    var msg=String(err&&(err.message||err));
    // si no encontro la trasera (tipico en PC con webcam frontal), reintentar con cualquiera
@@ -215,21 +214,11 @@ function abrirSesion(){
   // permiso de camara: solo se abre un stream de desbloqueo si el permiso
   // NO esta concedido todavia. Si ya lo esta, abrir un segundo stream y soltarlo
   // apaga el dispositivo entero en Android — ese era el flashazo mortal.
-  function arranqueDirecto(){arrancarCamara(null)}
-  function conDesbloqueo(){
-   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){arrancarCamara(null);return}
-   navigator.mediaDevices.getUserMedia({video:true}).then(function(stream){
-    arrancarCamara(stream);
-   }).catch(function(){arrancarCamara(null)});
-  }
-  if(navigator.permissions&&navigator.permissions.query){
-   navigator.permissions.query({name:'camera'}).then(function(r){
-    if(r.state==='granted'){arranqueDirecto()}
-    else{conDesbloqueo()}
-   }).catch(function(){conDesbloqueo()});
-  }else{
-   conDesbloqueo();
-  }
+  // arranque directo SIN stream de desbloqueo: el log del telefono demostro
+  // que el desbloqueo se queda agarrando la camara y el lector muere con
+  // NotReadableError. html5-qrcode hace su propio getUserMedia — ese dispara
+  // el dialogo de permiso exactamente igual.
+  arrancarCamara(null);
  }).catch(function(){toastOk('No se pudieron cargar las caminatas')});
 }
 window.afEscaner={abrir:abrir,abrirSesion:abrirSesion,parsear:parsear,detener:detener};

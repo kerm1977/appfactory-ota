@@ -144,7 +144,9 @@ function abrirSesion(){
   document.body.appendChild(m);
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.sh-x'))detener()});
   if(!evs.length){
-   $('scan-live').innerHTML='<div class="ev-sub" style="color:#b91c1c;text-align:center">No hay caminatas — creá una en Eventos primero</div>';
+   $('scan-live').innerHTML='<div class="ev-sub" style="text-align:center;opacity:.7">Sin caminatas creadas — la cámara funciona igual, escaneo libre</div>';
+   // ocultar el selector vacio para que no estorbe
+   var sel=$('scan-ev');if(sel&&sel.parentElement)sel.parentElement.style.display='none';
   }
   var contador=0;
   var procesando=false;
@@ -195,20 +197,26 @@ function abrirSesion(){
   });
    }
   }
-  // 1) intentar desbloqueo de permiso con getUserMedia directo
-  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-   navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
-    // permiso concedido — arrancar el lector y SOLO soltar el desbloqueo cuando ya este vivo:
-    // soltarlo antes apaga el dispositivo entero en algunos webviews (el flashazo que se muere)
+  // permiso de camara: solo se abre un stream de desbloqueo si el permiso
+  // NO esta concedido todavia. Si ya lo esta, abrir un segundo stream y soltarlo
+  // apaga el dispositivo entero en Android — ese era el flashazo mortal.
+  function arranqueDirecto(){arrancarCamara()}
+  function conDesbloqueo(){
+   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){arrancarCamara();return}
+   navigator.mediaDevices.getUserMedia({video:true}).then(function(stream){
     arrancarCamara();
-    setTimeout(function(){
-     try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
-    },1500);
-   }).catch(function(err){
-    arrancarCamara();
-   });
+    // el stream de desbloqueo NUNCA se suelta manualmente: al cerrar el modal
+    // se recolecta solo, y mientras tanto no interfiere con el lector
+    window.__afUnlockStream=stream;
+   }).catch(function(){arrancarCamara()});
+  }
+  if(navigator.permissions&&navigator.permissions.query){
+   navigator.permissions.query({name:'camera'}).then(function(r){
+    if(r.state==='granted'){arranqueDirecto()}
+    else{conDesbloqueo()}
+   }).catch(function(){conDesbloqueo()});
   }else{
-   arrancarCamara();
+   conDesbloqueo();
   }
  }).catch(function(){toastOk('No se pudieron cargar las caminatas')});
 }

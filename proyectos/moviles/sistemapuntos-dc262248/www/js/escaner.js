@@ -153,7 +153,11 @@ function abrirSesion(){
   // html5-qrcode lo intente — en WebViews estrictos (Android/Capacitor) y
   // navegadores, este paso es el que dispara el dialogo de permiso real
   function arrancarCamara(){
-   camara.start({facingMode:'environment'},{fps:10,qrbox:{width:200,height:200}},function(texto){
+   // intentar trasera primero (telefono); si no hay, cualquier camara (webcam de PC)
+   var config={facingMode:'environment'};
+   arranqueReal(config);
+   function arranqueReal(cfg){
+   camara.start(cfg,{fps:10,qrbox:{width:200,height:200}},function(texto){
    if(procesando)return;
    var p=parsear(texto);
    if(!p||p.kind!=='persona')return;
@@ -180,19 +184,27 @@ function abrirSesion(){
     }).catch(function(){toastOk('Error al asignar');procesando=false});
    });
   },function(){}).catch(function(err){
+   var msg=String(err&&(err.message||err));
+   // si no encontro la trasera (tipico en PC con webcam frontal), reintentar con cualquiera
+   if(cfg.facingMode&&/not found|no device|encontrado|OverconstrainedError/i.test(msg)){
+     arranqueReal({});
+     return;
+   }
    var cam=$('scan-cam');
-   var msg=err&&(err.message||err);
    if(cam)cam.innerHTML='<div class="ev-sub" style="text-align:center;padding:24px;color:#b91c1c">No se pudo abrir la cámara: '+msg+'<br><br><button type="button" class="tx-btn" onclick="window.afEscaner.abrirSesion()" style="min-width:140px">Reintentar</button></div>';
   });
+   }
   }
   // 1) intentar desbloqueo de permiso con getUserMedia directo
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
-    // permiso concedido — soltar este stream y arrancar el lector real
-    try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+    // permiso concedido — arrancar el lector y SOLO soltar el desbloqueo cuando ya este vivo:
+    // soltarlo antes apaga el dispositivo entero en algunos webviews (el flashazo que se muere)
     arrancarCamara();
+    setTimeout(function(){
+     try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+    },1500);
    }).catch(function(err){
-    // si falla el desbloqueo, intentar de todas formas — algunos webviews solo responden al lector
     arrancarCamara();
    });
   }else{

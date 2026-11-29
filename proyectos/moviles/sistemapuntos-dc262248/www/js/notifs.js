@@ -128,7 +128,20 @@ window.afBuzonCss=function(){
 if('fetch' in window&&!window.AF_PREVIEW){
   setTimeout(importarNotifOta,1200);
   setTimeout(revisar,4000);
-  setInterval(importarNotifOta,15000);
-  setInterval(revisar,3000);
+  // backoff: cuando el sync server no existe, las consultas se espacian solas
+  // hasta 5 minutos — la consola queda limpia en vez del spam cada 3 segundos
+  var _espera=15000;
+  function ciclo(){
+    var erroresAntes=(window.__afFallosNotif||0);
+    revisar();
+    setTimeout(function(){
+      var erroresAhora=(window.__afFallosNotif||0);
+      if(erroresAhora>erroresAntes){_espera=Math.min(300000,_espera*2)}
+      else{_espera=15000}
+      setTimeout(ciclo,_espera);
+    },3000);
+  }
+  setTimeout(ciclo,15000);
+  setInterval(importarNotifOta,60000);
 }
 })();
